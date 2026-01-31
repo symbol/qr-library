@@ -22,7 +22,41 @@ The software allows you to create the following QR types:
 
 ## Requirements
 
-- Node.js 12 LTS
+- Node.js 24.13.0
+
+## Docker setup
+
+If you want to keep node-canvas and native build dependencies off your host,
+you can use Docker to run the toolchain in a container:
+
+```bash
+# Build the image
+docker build -t symbol-qr-dev:node24 .
+
+# Install dependencies
+docker run --rm -it \
+  -v "$PWD:/work:cached" \
+  -w /work \
+  -e npm_config_python=/usr/bin/python3 \
+  symbol-qr-dev:node24 \
+  npm install
+
+# Build
+docker run --rm -it \
+  -v "$PWD:/work:cached" \
+  -w /work \
+  -e npm_config_python=/usr/bin/python3 \
+  symbol-qr-dev:node24 \
+  npm run build
+
+# Test
+docker run --rm -it \
+  -v "$PWD:/work:cached" \
+  -w /work \
+  -e npm_config_python=/usr/bin/python3 \
+  symbol-qr-dev:node24 \
+  npm test
+```
 
 ## Installation
 
